@@ -1,8 +1,8 @@
 {
   "id": "KAGGLE_USERNAME/clinical-trial-survival-analysis",
   "title": "Mayo PBC Trial Survival Analysis",
-  "code_file": "../notebooks/analysis.ipynb",
-  "language": "r",
+  "code_file": "../notebooks/analysis_python.ipynb",
+  "language": "python",
   "kernel_type": "notebook",
   "is_private": false,
   "enable_gpu": false,
