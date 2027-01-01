@@ -1,0 +1,17 @@
+{
+  "id": "KAGGLE_USERNAME/clinical-trial-survival-analysis",
+  "title": "Mayo PBC Trial Survival Analysis",
+  "code_file": "../notebooks/analysis.ipynb",
+  "language": "r",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": ["survival analysis", "clinical trial", "kaplan meier", "cox model"],
+  "dataset_sources": [
+    "fedesoriano/cirrhosis-prediction-dataset"
+  ],
+  "kernel_sources": [],
+  "competition_sources": []
+}
