@@ -1,0 +1,13 @@
+Arm,Event,Year,CIF
+Placebo,Death,5,0.28226676335189427
+Placebo,Death,8,0.38287121742886526
+Placebo,Death,10,0.5140397000841217
+D-penicillamine,Death,5,0.2844014095766043
+D-penicillamine,Death,8,0.43725727740868775
+D-penicillamine,Death,10,0.5423608795833412
+Placebo,Transplant,5,0.042246603222326824
+Placebo,Transplant,8,0.0649902189435244
+Placebo,Transplant,10,0.08224454905688723
+D-penicillamine,Transplant,5,0.04590585898891835
+D-penicillamine,Transplant,8,0.07594709146660174
+D-penicillamine,Transplant,10,0.07594709146660174

@@ -14,7 +14,7 @@ Public extract of the Mayo Clinic PBC trial, distributed with the R `survival` p
 
 The file has 418 patients. Efficacy analyses use the 312 randomized patients (158 D-penicillamine, 154 placebo). The other 106 patients declined randomization and are excluded from the treatment comparison. Status is coded 0 = censored, 1 = liver transplant, 2 = death. Time is days from registration.
 
-Kaggle: the notebook reads the Rdatasets URL with internet enabled. The same Mayo cohort can also be attached as the [Cirrhosis Prediction Dataset](https://www.kaggle.com/datasets/fedesoriano/cirrhosis-prediction-dataset); the notebook recodes that file if the URL is unavailable.
+Kaggle no longer runs R notebooks. The Kaggle deliverable is the Python companion in `notebooks/analysis_python.ipynb`. Both notebooks read the Rdatasets URL with internet enabled. The same Mayo cohort can also be attached as the [Cirrhosis Prediction Dataset](https://www.kaggle.com/datasets/fedesoriano/cirrhosis-prediction-dataset); each notebook recodes that file if the URL is unavailable.
 
 ## Methods
 
@@ -68,18 +68,33 @@ Age was the main baseline imbalance (mean 51.4 vs 48.6 years; SMD 0.27). The adj
 - Care of PBC has changed since the 1980s, so the absolute survival curves describe that era.
 - The 106 non-randomized patients are not used to estimate efficacy.
 
+## Python version (Kaggle)
+
+Kaggle has ended R support: new R notebooks cannot be created, and existing R notebooks are view-only ([announcement](https://www.kaggle.com/discussions/product-announcements/751525)). The R analysis remains the primary report. `notebooks/analysis_python.ipynb` is a faithful Python companion for Kaggle, written with `lifelines` and executed with outputs saved.
+
+It uses the same Rdatasets CSV, the same 312 randomized patients, death as the primary event, and the same Cox covariates. Kaplan-Meier curves with risk tables, the log-rank test, Cox hazard ratios, RMST at 8 years, and Aalen-Johansen cumulative incidence match the R numbers at the displayed precision. Examples: unadjusted HR 1.06 (0.75 to 1.50), adjusted HR 0.87 (0.61 to 1.25), log-rank p = 0.750, RMST difference -0.06 years.
+
+Small differences:
+
+- Schoenfeld p-values differ because `lifelines.proportional_hazard_test` and R `cox.zph` are different implementations. Both find no evidence against proportional hazards for treatment. R flagged edema (p = 0.037) and log prothrombin time (p = 0.021); the Python rank-transform test flags log prothrombin time (p = 0.025) and leaves edema at p = 0.089.
+- Landmark survival probabilities match. The 95% intervals can differ slightly because the two libraries use different default confidence-interval transformations.
+- Gray's test is reported from the R analysis. The Python notebook reproduces the cumulative incidence curves.
+
+`kaggle/kernel-metadata.json` points at the Python notebook with `"language": "python"`.
+
 ## Reproduce
 
-R 4.2 or later, plus the packages in `requirements.txt` / `DESCRIPTION`.
+R 4.2 or later, plus the packages in `requirements.txt` / `DESCRIPTION`. The Python companion needs the packages in `requirements-python.txt`.
 
 ```bash
-make analysis    # writes figures/ and tables/
-make notebook    # re-executes notebooks/analysis.ipynb
+make analysis          # R analysis: writes figures/ and tables/
+make notebook          # re-executes notebooks/analysis.ipynb
+make python-notebook   # re-executes notebooks/analysis_python.ipynb
 ```
 
-The notebook is self-contained: it installs missing packages, downloads the public CSV, and runs from top to bottom. On Kaggle, enable internet, or attach the cirrhosis dataset named above. Replace `KAGGLE_USERNAME` in `kaggle/kernel-metadata.json` before pushing with the Kaggle API.
+Each notebook is self-contained: it installs missing packages, downloads the public CSV, and runs from top to bottom. On Kaggle, use the Python notebook, enable internet, or attach the cirrhosis dataset named above. Replace `KAGGLE_USERNAME` in `kaggle/kernel-metadata.json` before pushing with the Kaggle API.
 
-The executed notebook with tables and charts is `notebooks/analysis.ipynb`. Reusable functions live in `R/`.
+The executed R notebook is `notebooks/analysis.ipynb`. Reusable R functions live in `R/`.
 
 ## Skills demonstrated
 
@@ -88,4 +103,4 @@ The executed notebook with tables and charts is `notebooks/analysis.ipynb`. Reus
 - Proportional-hazards diagnostics and a stratified sensitivity analysis
 - Uncertainty reporting with confidence intervals and plain-language interpretation
 - CONSORT-style population accounting and a baseline balance table
-- Reproducible R workflow that runs locally and on Kaggle
+- Reproducible R workflow, with a Python `lifelines` companion that can run on Kaggle
