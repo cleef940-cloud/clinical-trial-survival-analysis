@@ -1,0 +1,19 @@
+Package: pbcTrialSurvival
+Title: Survival analysis of the Mayo Clinic PBC randomized trial
+Version: 1.0.0
+Description: Kaplan-Meier, log-rank, Cox proportional hazards, RMST, and
+    competing-risks analysis of D-penicillamine versus placebo.
+License: MIT
+Depends:
+    R (>= 4.2.0)
+Imports:
+    survival,
+    ggplot2,
+    dplyr,
+    tidyr,
+    survminer,
+    cmprsk,
+    broom,
+    patchwork,
+    scales,
+    jsonlite
